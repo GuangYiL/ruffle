@@ -1516,6 +1516,11 @@ pub fn draw<'gc>(
         IBitmapDrawable::DisplayObject(object) => {
             let options = RenderOptions {
                 apply_transform: false,
+                // Flash Player draws the content of the source object; its own
+                // blend mode is ignored. Only the `blend_mode` passed to `draw`
+                // (applied below) is used, as it composites the drawn content
+                // with the rest of this bitmap.
+                apply_blend_mode: false,
                 ..Default::default()
             };
             object.render_with_options(&mut render_context, options);

@@ -220,6 +220,16 @@ pub struct RenderOptions {
     ///
     /// Matrix is applied by default.
     pub apply_matrix: bool,
+
+    /// Whether to apply object's own blend mode.
+    ///
+    /// When calling BitmapData.draw, Flash Player draws the *content* of the
+    /// source object: the source's own blend mode is ignored (the `blendMode`
+    /// argument of `draw` is used instead), while the blend modes of its
+    /// children still apply.
+    ///
+    /// Blend mode is applied by default.
+    pub apply_blend_mode: bool,
 }
 
 impl Default for RenderOptions {
@@ -228,6 +238,7 @@ impl Default for RenderOptions {
             apply_transform: true,
             skip_masks: true,
             apply_matrix: true,
+            apply_blend_mode: true,
         }
     }
 }
@@ -980,8 +991,14 @@ pub fn render_base<'gc>(
         context.transform_stack.push(&transform);
     }
 
+    // `Layer` composites the object as a single group instead of blending it
+    // with its backdrop, so it is applied even when the blend mode is not:
+    // it is what confines the `Alpha`/`Erase` modes of the object's children
+    // to that group.
     let blend_mode = this.blend_mode();
-    let original_commands = if blend_mode != ExtendedBlendMode::Normal {
+    let original_commands = if blend_mode != ExtendedBlendMode::Normal
+        && (options.apply_blend_mode || blend_mode == ExtendedBlendMode::Layer)
+    {
         Some(std::mem::take(&mut context.commands))
     } else {
         None

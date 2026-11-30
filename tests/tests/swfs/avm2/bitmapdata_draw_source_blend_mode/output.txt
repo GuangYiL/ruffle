@@ -1,0 +1,20 @@
+mode: transparent, opaque
+normal: ff224466, ff224466
+layer: ff224466, ff224466
+multiply: ff224466, ff224466
+screen: ff224466, ff224466
+lighten: ff224466, ff224466
+darken: ff224466, ff224466
+difference: ff224466, ff224466
+add: ff224466, ff224466
+subtract: ff224466, ff224466
+invert: ff224466, ff224466
+alpha: ff224466, ff224466
+erase: ff224466, ff224466
+overlay: ff224466, ff224466
+hardlight: ff224466, ff224466
+mode: added child, plain child
+normal: ffffff00, ffff0000
+layer: ffffff00, ffff0000
+alpha: ffffff00, ffff0000
+drawn with multiply: ff112233
